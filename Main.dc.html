@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planning des thérapeutes</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="ed230d8f-d745-4fe5-a953-de06cea85b21" data-page="Main.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+:root{--ink:#16231D;--muted:#55655D;--line:#DCE4DF;--bg:#F1F5F2;--card:#fff;--brand:#247447;--brandSoft:#EAF6EF;--brandTint:#D3ECDD;--deep:#1B4A37;--warn:#7A5200;--warnBg:#FFF1CC;}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:13px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+.app{display:flex;flex-wrap:wrap;min-height:960px}
+.rail{flex:0 0 64px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
+.rail .logo{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;margin-bottom:10px}
+.rbtn{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center}
+.rbtn:hover{background:var(--brandSoft);color:var(--brand)}
+.rbtn.on{background:var(--brandTint);color:var(--deep)}
+.main{flex:1 1 320px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);min-height:64px}
+.brand{font-family:'Space Grotesk';font-weight:700;font-size:17px;color:var(--deep)}
+.brand small{display:block;font:500 11px Inter;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.search{flex:1 1 200px;max-width:340px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px;background:var(--bg);color:var(--muted)}
+.search input{border:0;background:transparent;font:inherit;flex:1;min-width:0;outline:none;color:var(--ink)}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.kpi{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.kpi b{font-family:'Space Grotesk';font-size:18px}
+.kpi span{font-size:11px;color:var(--muted);line-height:1.2}
+.clock{text-align:right;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.clock b{display:block;font:600 15px 'Space Grotesk';color:var(--ink);letter-spacing:0}
+.user{display:flex;align-items:center;gap:8px;font-weight:600}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--brandTint);color:var(--deep);display:grid;place-items:center;font-weight:700}
+.content{display:flex;flex-wrap:wrap;gap:16px;padding:16px 20px 24px;align-items:flex-start}
+.plan{flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.side{flex:1 1 340px;max-width:420px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.tools h1{font:700 22px 'Space Grotesk';margin-right:auto}
+.tools h1 small{display:block;font:500 12px Inter;color:var(--muted);margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 14px;height:36px;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--deep);color:#fff}
+.seg button:hover:not(.on){background:var(--brandSoft)}
+.ibtn{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
+.ibtn:hover{background:var(--brandSoft)}
+.lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-right:6px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.day{flex:1 0 96px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;text-align:left;min-height:44px}
+.day b{display:block;font-size:13px}
+.day span{font-size:11px;color:var(--muted)}
+.day.we{background:#EEF8F1}
+.day.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.day.on span{color:#CFE8DA}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12px;color:var(--muted)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:14px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:999px;height:30px;padding:0 12px;font-weight:600;color:var(--muted);font-size:12px}
+.fchip.on{background:var(--brandTint);border-color:var(--brand);color:var(--deep)}
+.hint{display:inline-flex;align-items:center;gap:6px;margin-left:auto;color:var(--muted)}
+.scroller{height:560px;overflow:auto;position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:grab;scrollbar-width:thin;scrollbar-color:#9DB3A8 #EDF2EF}
+.scroller::-webkit-scrollbar{width:12px;height:12px}
+.scroller::-webkit-scrollbar-thumb{background:#9DB3A8;border-radius:8px;border:2px solid #EDF2EF}
+.scroller::-webkit-scrollbar-track{background:#EDF2EF}
+.sheet{position:relative}
+.hrow{position:sticky;top:0;z-index:6;display:flex;height:52px;background:var(--deep);color:#fff}
+.left{position:sticky;left:0;z-index:4;display:flex;flex:0 0 340px;width:340px;background:#fff;border-right:2px solid #B5C5BC}
+.hrow .left{background:var(--deep);z-index:7;border-right-color:#0F2E22}
+.hl-name{flex:0 0 196px;padding:0 14px;display:flex;align-items:center;font-weight:700}
+.hl-ok{flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.hl-ca{flex:0 0 92px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:700;font-size:12px}
+.hours{display:flex}
+.hcell{flex:0 0 auto;border-left:1px solid #3B6A55;display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-weight:700}
+.hcell.cur{background:#2B6B50}
+.hcell .qs{display:flex;justify-content:space-between;font-size:10px;font-weight:500;color:#CFE8DA;margin-top:3px;padding-right:6px}
+.rows{position:relative}
+.row{display:flex;height:72px;border-bottom:1px solid var(--line)}
+.row .left{background:#fff}
+.c-name{flex:0 0 196px;display:flex;align-items:center;gap:10px;padding:0 12px;border:0;background:transparent;text-align:left}
+.c-name:hover{background:var(--brandSoft)}
+.c-name .nm b{display:block;font-size:14px}
+.c-name .nm small{font-size:11px;color:var(--muted)}
+.flag{display:inline-block;width:22px;height:15px;border-radius:3px;border:1px solid rgba(0,0,0,.22);flex:0 0 auto}
+.flag.sm{width:16px;height:11px}
+.flag.lg{width:34px;height:23px;border-radius:4px}
+.c-ok{flex:0 0 52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.y{background:#2E8B57}
+.dot.n{background:#fff;border:2px solid #6B7A72}
+.c-ca{flex:0 0 92px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.c-ca small{font-weight:500;color:var(--muted);font-size:10.5px}
+.lane{position:relative;height:100%;flex:0 0 auto}
+.row:hover .lane{background-color:#F6FBF8}
+.blk{position:absolute;top:5px;height:62px;border:0;border-left:4px solid;border-radius:8px;padding:4px 7px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;z-index:2;cursor:pointer;box-shadow:0 1px 2px rgba(20,35,29,.14)}
+.blk:hover{box-shadow:0 0 0 2px var(--ink),0 4px 10px rgba(20,35,29,.2);z-index:3}
+.blk.res{background:#E4E8EB;border-color:#7C8896;color:#1F2933}
+.blk.paid{background:#CBEBD9;border-color:#247447;color:#0E3822}
+.blk.done{background:#D5E3F5;border-color:#3F6FB0;color:#17325A}
+.blk.dim{opacity:.25}
+.blk .l1{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden}
+.blk .l1 span{overflow:hidden;text-overflow:ellipsis}
+.blk .l1 svg{flex:0 0 auto}
+.blk .l2{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.blk .l2 span.t{overflow:hidden;text-overflow:ellipsis}
+.blk .l3{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pay{display:inline-grid;place-items:center;min-width:24px;height:18px;padding:0 5px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.02em}
+.pay.mv{background:#FFD400;color:#1A1A1A}
+.pay.om{background:#FF7900;color:#1A1A1A}
+.pay.at{background:#D8232A;color:#fff}
+.pay.vs{background:#1A3E8C;color:#fff}
+.pay.ca{background:#5C6B63;color:#fff}
+.pay.np{background:#fff;color:#33404A;border:1px dashed #7C8896;font-weight:700}
+.off{position:absolute;inset:5px 4px;border-radius:8px;display:flex;align-items:center;padding-left:16px;gap:8px;color:#3F4D46;font-weight:700;background:repeating-linear-gradient(135deg,#CFD6D2 0 7px,#E3E8E5 7px 14px);z-index:2}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:#C62828;z-index:3;pointer-events:none}
+.nowline i{position:absolute;top:-1px;left:-22px;background:#C62828;color:#fff;font:700 10px Inter;padding:2px 5px;border-radius:0 0 5px 5px;font-style:normal}
+.foot{position:sticky;bottom:0;z-index:6;background:#F3F7F5;border-top:2px solid #B5C5BC}
+.frow{display:flex;height:34px;align-items:center}
+.frow .left{background:#F3F7F5;align-items:center;padding:0 14px;font-weight:700;font-size:12px;z-index:7}
+.fcell{display:flex;align-items:center;gap:6px;padding-left:8px}
+.pill{min-width:30px;height:22px;padding:0 8px;border-radius:6px;display:inline-grid;place-items:center;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.pill.g{background:#C9ECD6;color:#0E3822}
+.pill.b{background:#D5E3F5;color:#17325A}
+.pill.c{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px}
+.tabs button{flex:1;border:0;background:transparent;height:34px;border-radius:8px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sp-h{display:flex;align-items:center;gap:8px}
+.sp-h h2{font:700 17px 'Space Grotesk';flex:1}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px}
+.stat b{display:block;font:700 16px 'Space Grotesk';font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.li{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;min-height:44px}
+.li:hover{border-color:var(--brand);background:var(--brandSoft)}
+.li .r1{display:flex;align-items:center;gap:8px}
+.li .rk{width:20px;font:700 12px 'Space Grotesk';color:var(--muted)}
+.li .nm{flex:1;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .am{font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.chip.t1{background:#EEF1EF;color:#3C4A43}
+.chip.t2{background:#D5E3F5;color:#17325A}
+.chip.t3{background:var(--warnBg);color:var(--warn)}
+.chip.l0{background:#EEF1EF;color:#3C4A43}
+.chip.l1{background:#E1E8F0;color:#2C3E52}
+.chip.l2{background:var(--warnBg);color:var(--warn)}
+.chip.l3{background:#EBDDFA;color:#4A2580}
+.bar{position:relative;height:8px;border-radius:5px;background:#E4EAE6}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--brand)}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#7C8896;text-decoration:none}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.back{border:0;background:transparent;color:var(--brand);font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:0;height:28px}
+.pf{display:flex;align-items:center;gap:12px}
+.pf h2{font:700 20px 'Space Grotesk'}
+.pf small{color:var(--muted);display:block;margin-top:2px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card h3{font:700 13px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.loyal{background:#173A2B;color:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.loyal .hd{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #7FB59A;display:grid;place-items:center;color:#7FB59A;font-size:11px;font-weight:700}
+.st.on{background:#8FE0B0;border:2px solid #8FE0B0;color:#0E3822}
+.st.gift{border-style:solid;border-color:#FFD98A;color:#FFD98A}
+.btn{height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pr{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.tier{display:grid;grid-template-columns:1.3fr 1fr .7fr 1fr;gap:6px;align-items:center;padding:8px 10px;border-radius:8px;font-size:12px;border:1px solid transparent}
+.tier.on{background:var(--brandSoft);border-color:var(--brand);font-weight:700}
+.tier b{font-variant-numeric:tabular-nums}
+.hist{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
+.hist:first-of-type{border-top:0}
+.hist .gr{flex:1}
+.tip{position:fixed;z-index:60;width:300px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.tip .tn{display:flex;align-items:center;gap:8px;font:700 15px 'Space Grotesk'}
+.tip .rw{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#D4E2DA}
+.tip .rw b{color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.tip hr{border:0;border-top:1px solid #3A4A42;width:100%;margin:0}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<div class="app">
+  <nav class="rail" aria-label="Navigation admin">
+    <div class="logo" aria-hidden="true">MB</div>
+    <button class="rbtn on" aria-label="Planning" title="Planning"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></button>
+    <a class="rbtn" href="Clients.dc.html" aria-label="Fichier clients" title="Fichier clients"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></a>
+    <button class="rbtn" aria-label="Thérapeutes" title="Thérapeutes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><circle cx="17.5" cy="9" r="2.5"></circle><path d="M18 14c2.4.3 3.8 2.2 3.8 5"></path></svg></button>
+    <button class="rbtn" aria-label="Paiements" title="Paiements"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"></rect><path d="M2.5 10h19M6.5 15h4"></path></svg></button>
+    <button class="rbtn" aria-label="Fidélité et primes" title="Fidélité et primes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13M5 12v8h14v-8M12 8c-2-4-6-3-5 0 .5 1.4 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.4-3 1-5 0z"></path></svg></button>
+    <button class="rbtn" aria-label="Réglages" title="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+  </nav>
+
+  <div class="main">
+    <header class="top">
+      <div class="brand">Mada Bien-être<small>Admin · Massage à domicile</small></div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Rechercher client, thérapeute, quartier" aria-label="Rechercher"></label>
+      <div class="kpis">
+        <div class="kpi"><b>{{nRes}}</b><span>À payer</span></div>
+        <div class="kpi"><b>{{nPaid}}</b><span>Payées</span></div>
+        <div class="kpi"><b>{{nDone}}</b><span>Terminées</span></div>
+        <div class="kpi"><b>{{caDayAll}}</b><span>CA du jour</span></div>
+      </div>
+      <div class="clock">Jeudi 17 décembre 26<b>10:30</b></div>
+      <div class="user"><span class="avatar">A</span>admin</div>
+    </header>
+
+    <div class="content">
+      <section class="plan" aria-label="Planning">
+        <div class="tools">
+          <h1>Planning des thérapeutes<small>{{dateLabel}} · {{nRows}} thérapeutes · {{nOk}} disponibles aujourd'hui</small></h1>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="ibtn" onClick="{{prevDay}}" aria-label="Jour précédent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+            <button class="ibtn" onClick="{{goToday}}">Aujourd'hui</button>
+            <button class="ibtn" aria-label="Choisir une date dans le calendrier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></button>
+            <button class="ibtn" onClick="{{nextDay}}" aria-label="Jour suivant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+          </div>
+          <div style="display:flex;align-items:center"><span class="lbl">Pas</span>
+            <div class="seg"><button class="{{gH}}" aria-pressed="{{gHP}}" onClick="{{setH}}">1 h</button><button class="{{gQ}}" aria-pressed="{{gQP}}" onClick="{{setQ}}">15 min</button></div></div>
+          <div style="display:flex;align-items:center"><span class="lbl">Tri</span>
+            <div class="seg"><button class="{{sAz}}" aria-pressed="{{sAzP}}" onClick="{{setAz}}">A–Z</button><button class="{{sAge}}" aria-pressed="{{sAgeP}}" onClick="{{setAge}}">Âge</button></div></div>
+        </div>
+
+        <div class="days" role="group" aria-label="Choisir le jour">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+            <button class="day {{d.cls}}" onClick="{{d.pick}}" aria-pressed="{{d.sel}}"><b>{{d.l1}}</b><span>{{d.l2}}</span></button>
+          </sc-for>
+        </div>
+
+        <div class="legend">
+          <span class="lbl">Statut</span>
+          <button class="fchip {{fAll}}" onClick="{{setFAll}}">Tous</button>
+          <button class="fchip {{fRes}}" onClick="{{setFRes}}"><span class="lg"><span class="sw" style="background:#E4E8EB;border-color:#7C8896"></span>Réservé (à payer)</span></button>
+          <button class="fchip {{fPaid}}" onClick="{{setFPaid}}"><span class="lg"><span class="sw" style="background:#CBEBD9;border-color:#247447"></span>Payé</span></button>
+          <button class="fchip {{fDone}}" onClick="{{setFDone}}"><span class="lg"><span class="sw" style="background:#D5E3F5;border-color:#3F6FB0"></span>Terminé</span></button>
+          <span class="lg"><span class="sw" style="background:#fff"></span>Libre</span>
+          <span class="lg"><span class="sw" style="background:repeating-linear-gradient(135deg,#CFD6D2 0 4px,#E3E8E5 4px 8px)"></span>Ne travaille pas</span>
+        </div>
+        <div class="legend">
+          <span class="lbl">Paiement</span>
+          <span class="lg"><span class="pay mv">MV</span>MVola</span>
+          <span class="lg"><span class="pay om">OM</span>Orange Money</span>
+          <span class="lg"><span class="pay at">AT</span>Airtel Money</span>
+          <span class="lg"><span class="pay vs">VISA</span>Carte</span>
+          <span class="lg"><span class="pay ca">Ar</span>Espèces</span>
+          <span class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="6"></rect><path d="M12 7v4"></path></svg>Molette ou glisser pour défiler le planning</span>
+        </div>
+
+        <div class="scroller" onMouseDown="{{dragStart}}" onMouseMove="{{dragMove}}" onMouseUp="{{dragEnd}}" onMouseLeave="{{dragEnd}}" tabindex="0" role="region" aria-label="Planning défilant, thérapeutes par heure">
+          <div class="sheet" style="width:{{sheetW}}px">
+            <div class="hrow">
+              <div class="left"><div class="hl-name">Thérapeute</div><div class="hl-ok">OK</div><div class="hl-ca">CA jour</div></div>
+              <div class="hours">
+                <sc-for list="{{hours}}" as="h" hint-placeholder-count="14">
+                  <div class="hcell {{h.cls}}" style="width:{{h.w}}px"><span>{{h.label}}</span>
+                    <sc-if value="{{h.showQ}}" hint-placeholder-val="{{ false }}"><span class="qs"><span>15</span><span>30</span><span>45</span></span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div class="rows">
+              <div class="nowline" style="left:{{nowLeft}}px"><i>10H30</i></div>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
+                <div class="row">
+                  <div class="left">
+                    <button class="c-name" onClick="{{r.openTh}}" aria-label="Fiche de {{r.name}}">
+                      <span class="flag" style="background:{{r.flagBg}}" title="{{r.flagName}}"></span>
+                      <span class="nm"><b>{{r.name}}</b><small>{{r.sub}}</small></span>
+                    </button>
+                    <div class="c-ok"><span class="dot {{r.okCls}}"></span>{{r.okTxt}}</div>
+                    <div class="c-ca">{{r.caDay}}<small>{{r.nbTxt}}</small></div>
+                  </div>
+                  <div class="lane" style="width:{{r.laneW}}px;background-image:{{r.laneBg}}">
+                    <sc-if value="{{r.off}}" hint-placeholder-val="{{ false }}"><div class="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>Ne travaille pas aujourd'hui</div></sc-if>
+                    <sc-for list="{{r.blocks}}" as="b" hint-placeholder-count="1">
+                      <button class="blk {{b.cls}}" data-booking="1" style="left:{{b.left}}px;width:{{b.w}}px" onClick="{{b.open}}" onMouseEnter="{{b.enter}}" onMouseLeave="{{b.leave}}" aria-label="{{b.aria}}">
+                        <span class="l1"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>{{b.q}}</span>
+                          <sc-if value="{{b.isDone}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M5 12l4.5 4.5L19 7"></path></svg></sc-if></span>
+                        <span class="l2"><span class="flag sm" style="background:{{b.flagBg}}"></span><span class="t">{{b.cname}}</span></span>
+                        <span class="l3"><span>{{b.amt}}</span><span class="pay {{b.payCls}}" title="{{b.payName}}">{{b.payTxt}}</span></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div class="foot">
+              <div class="frow">
+                <div class="left">Thérapeutes libres / occupées</div>
+                <div class="hours">
+                  <sc-for list="{{footCells}}" as="f" hint-placeholder-count="14">
+                    <div class="fcell" style="width:{{f.w}}px"><span class="pill g" title="Libres">{{f.free}}</span><span class="pill b" title="Occupées">{{f.busy}}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+              <div class="frow">
+                <div class="left">CA par heure</div>
+                <div class="hours">
+                  <sc-for list="{{footCells}}" as="f" hint-placeholder-count="14">
+                    <div class="fcell" style="width:{{f.w}}px"><span class="pill c">{{f.ca}}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="Détails">
+        <sc-if value="{{isSummary}}" hint-placeholder-val="{{ true }}">
+          <div class="sp-h"><h2>Cumul du chiffre d'affaires</h2></div>
+          <div class="stat3">
+            <div class="stat"><b>{{caDayAll}}</b><span>CA du jour</span></div>
+            <div class="stat"><b>{{commDay}}</b><span>Commission du jour</span></div>
+            <div class="stat"><b>{{nBk}}</b><span>Réservations</span></div>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="{{tTh}}" onClick="{{tabTh}}" role="tab" aria-selected="{{tThP}}">Par thérapeute</button>
+            <button class="{{tCl}}" onClick="{{tabCl}}" role="tab" aria-selected="{{tClP}}">Par client</button>
+          </div>
+          <sc-if value="{{tabIsTh}}" hint-placeholder-val="{{ true }}">
+            <p class="note">CA du mois. Quand le thérapeute atteint un palier, sa commission baisse et une prime peut s'ajouter.</p>
+            <sc-for list="{{rankTh}}" as="t" hint-placeholder-count="5">
+              <button class="li" onClick="{{t.open}}">
+                <span class="r1"><span class="rk">{{t.rk}}</span><span class="flag" style="background:{{t.flagBg}}" title="{{t.flagName}}"></span><span class="nm">{{t.name}}</span><span class="chip {{t.tierCls}}">{{t.rateTxt}}</span><span class="am">{{t.caTxt}}</span></span>
+                <span class="bar"><i style="width:{{t.pct}}%"></i><u style="left:40%"></u><u style="left:80%"></u></span>
+              </button>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{tabIsCl}}" hint-placeholder-val="{{ false }}">
+            <p class="note">CA cumulé depuis l'inscription. Le niveau de la carte de fidélité suit ce cumul.</p>
+            <sc-for list="{{rankCl}}" as="c" hint-placeholder-count="5">
+              <button class="li" onClick="{{c.open}}">
+                <span class="r1"><span class="rk">{{c.rk}}</span><span class="flag" style="background:{{c.flagBg}}" title="{{c.flagName}}"></span><span class="nm">{{c.name}}</span><span class="chip {{c.lvCls}}">{{c.lvName}}</span><span class="am">{{c.caTxt}}</span></span>
+                <span class="note">{{c.visits}} massages · tampons {{c.stamps}}/10</span>
+              </button>
+            </sc-for>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isClient}}" hint-placeholder-val="{{ false }}">
+          <button class="back" onClick="{{backSummary}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Retour au cumul</button>
+          <div class="pf"><span class="flag lg" style="background:{{cl.flagBg}}" title="{{cl.flagName}}"></span><div><h2>{{cl.name}}</h2><small>{{cl.nat}} · {{cl.tel}}</small></div></div>
+          <div class="stat3">
+            <div class="stat"><b>{{cl.caTxt}}</b><span>CA cumulé</span></div>
+            <div class="stat"><b>{{cl.visits}}</b><span>Massages</span></div>
+            <div class="stat"><b>{{cl.avg}}</b><span>Panier moyen</span></div>
+          </div>
+          <div class="loyal">
+            <div class="hd"><span>Carte de fidélité</span><span class="chip {{cl.lvCls}}">{{cl.lvName}}</span></div>
+            <div class="stamps">
+              <sc-for list="{{cl.stampList}}" as="s" hint-placeholder-count="10">
+                <div class="st {{s.cls}}">{{s.txt}}</div>
+              </sc-for>
+            </div>
+            <p style="font-size:12px;color:#CFE8DA;line-height:1.45">{{cl.loyalMsg}}</p>
+          </div>
+          <div class="card">
+            <h3>Niveau et avantages</h3>
+            <p class="note">{{cl.nextLevel}}</p>
+            <div class="bar"><i style="width:{{cl.lvPct}}%"></i></div>
+          </div>
+          <div class="card">
+            <h3>Dernières réservations</h3>
+            <sc-for list="{{cl.hist}}" as="h" hint-placeholder-count="3">
+              <div class="hist"><b>{{h.date}}</b><span class="gr">{{h.type}}</span><b>{{h.amt}}</b><span class="pay {{h.payCls}}">{{h.payTxt}}</span></div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px"><button class="btn pr" style="flex:1">Appeler</button><button class="btn" style="flex:1">Ouvrir la fiche</button></div>
+        </sc-if>
+
+        <sc-if value="{{isTher}}" hint-placeholder-val="{{ false }}">
+          <button class="back" onClick="{{backSummary}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Retour au cumul</button>
+          <div class="pf"><span class="flag lg" style="background:{{th.flagBg}}" title="{{th.flagName}}"></span><div><h2>{{th.name}}</h2><small>{{th.age}} ans · {{th.nat}} · {{th.stat}}</small></div></div>
+          <div class="stat3">
+            <div class="stat"><b>{{th.caTxt}}</b><span>CA du mois</span></div>
+            <div class="stat"><b>{{th.n}}</b><span>Massages</span></div>
+            <div class="stat"><b>{{th.commTxt}}</b><span>Commission du mois</span></div>
+          </div>
+          <div class="card">
+            <h3>Objectif mensuel</h3>
+            <div style="display:flex;align-items:center;gap:8px"><span class="chip {{th.tierCls}}">Commission {{th.rateTxt}}</span><span class="chip t3" style="display:{{th.primeShow}}">Prime {{th.primeTxt}}</span></div>
+            <div class="bar" style="margin-top:6px"><i style="width:{{th.pct}}%"></i><u style="left:40%"></u><u style="left:80%"></u></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>0</span><span>2 M</span><span>4 M</span><span>5 M</span></div>
+            <p class="note">{{th.nextMsg}}</p>
+          </div>
+          <div class="card">
+            <h3>Paliers de commission</h3>
+            <sc-for list="{{th.tiers}}" as="p" hint-placeholder-count="3">
+              <div class="tier {{p.cls}}"><span>{{p.label}}</span><b>{{p.seuil}}</b><b>{{p.rate}}</b><span>{{p.prime}}</span></div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px"><button class="btn pr" style="flex:1">Voir son planning</button><button class="btn" style="flex:1">Marquer absente</button></div>
+        </sc-if>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{hasTip}}" hint-placeholder-val="{{ false }}">
+  <div class="tip" style="{{tipStyle}}" role="tooltip">
+    <div class="tn"><span class="flag" style="background:{{tip.flagBg}}"></span>{{tip.cname}}</div>
+    <div class="rw"><span>Nationalité</span><b>{{tip.nat}}</b></div>
+    <div class="rw"><span>Position</span><b>{{tip.q}} · {{tip.km}}</b></div>
+    <div class="rw"><span>Horaire</span><b>{{tip.time}}</b></div>
+    <div class="rw"><span>Soin</span><b>{{tip.type}}</b></div>
+    <div class="rw"><span>Thérapeute</span><b>{{tip.th}}</b></div>
+    <hr>
+    <div class="rw"><span>Montant ({{tip.calc}})</span><b>{{tip.amt}}</b></div>
+    <div class="rw"><span>Paiement</span><b>{{tip.pay}}</b></div>
+    <div class="rw"><span>CA cumulé client</span><b>{{tip.cum}} · {{tip.lv}}</b></div>
+  </div>
+</sc-if>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+const FLAGS = {
+  MG:{n:'Madagascar',lab:'Gasy',bg:'linear-gradient(90deg,#fff 0 33%,transparent 33%),linear-gradient(180deg,#FC3D32 0 50%,#007E3A 50% 100%)'},
+  FR:{n:'France',lab:'Vazaha (France)',bg:'linear-gradient(90deg,#0055A4 0 33.3%,#fff 33.3% 66.6%,#EF4135 66.6%)'},
+  CN:{n:'Chine',lab:'Sinoa',bg:'radial-gradient(circle at 24% 34%,#FFDE00 0 20%,transparent 22%),#DE2910'},
+  IN:{n:'Inde',lab:'Karana',bg:'radial-gradient(circle at 50% 50%,#000080 0 14%,transparent 16%),linear-gradient(180deg,#FF9933 0 33.3%,#fff 33.3% 66.6%,#138808 66.6%)'},
+  ZA:{n:'Afrique du Sud',lab:'Afrikana Atsimo',bg:'linear-gradient(115deg,#000 0 20%,transparent 20%),linear-gradient(180deg,#DE3831 0 38%,#fff 38% 42%,#007A4D 42% 58%,#fff 58% 62%,#002395 62%)'},
+  KM:{n:'Comores',lab:'Comores',bg:'linear-gradient(110deg,#3D8E33 0 30%,transparent 30%),linear-gradient(180deg,#FFC61E 0 25%,#fff 25% 50%,#CE1126 50% 75%,#3A75C4 75%)'}
+};
+const PAY = {
+  mvola:{t:'MV',c:'mv',n:'MVola'}, orange:{t:'OM',c:'om',n:'Orange Money'}, airtel:{t:'AT',c:'at',n:'Airtel Money'},
+  visa:{t:'VISA',c:'vs',n:'Carte Visa'}, cash:{t:'Ar',c:'ca',n:'Espèces'}
+};
+const TH = [
+  {id:'alb',name:'Albertine',age:34,fl:'MG',ok:true,ca:2640000,n:31},
+  {id:'bea',name:'Béatrice',age:28,fl:'MG',ok:true,ca:1180000,n:14},
+  {id:'cel',name:'Céline',age:41,fl:'FR',ok:true,ca:4320000,n:46},
+  {id:'den',name:'Denise',age:25,fl:'MG',ok:true,ca:2050000,n:24},
+  {id:'eli',name:'Eliane',age:37,fl:'MG',ok:true,ca:3760000,n:40},
+  {id:'far',name:'Faratiana',age:30,fl:'MG',ok:true,ca:1520000,n:18},
+  {id:'gis',name:'Gisèle',age:33,fl:'CN',ok:true,ca:2980000,n:33},
+  {id:'hen',name:'Henriette',age:45,fl:'MG',ok:true,ca:830000,n:10},
+  {id:'ire',name:'Irène',age:29,fl:'IN',ok:true,ca:4110000,n:43},
+  {id:'jea',name:'Jeanne',age:31,fl:'MG',ok:true,ca:2310000,n:26},
+  {id:'kal',name:'Kala',age:38,fl:'MG',ok:false,ca:0,n:0}
+];
+const CL = [
+  {id:'c1',name:'Rakoto Hery',fl:'MG',tel:'034 12 345 67',visits:18,ca:1980000,fav:'mvola'},
+  {id:'c2',name:'Dupont Marie',fl:'FR',tel:'+33 6 12 34 56 78',visits:9,ca:1260000,fav:'visa'},
+  {id:'c3',name:'Li Wei',fl:'CN',tel:'+86 138 0013 8000',visits:12,ca:2640000,fav:'visa'},
+  {id:'c4',name:'Patel Rajesh',fl:'IN',tel:'033 22 456 78',visits:6,ca:720000,fav:'airtel'},
+  {id:'c5',name:'Van der Merwe Johan',fl:'ZA',tel:'+27 82 123 4567',visits:4,ca:640000,fav:'visa'},
+  {id:'c6',name:'Said Ahmed',fl:'KM',tel:'032 11 222 33',visits:3,ca:300000,fav:'cash'},
+  {id:'c7',name:'Randria Soa',fl:'MG',tel:'032 45 678 90',visits:27,ca:3420000,fav:'orange'},
+  {id:'c8',name:'Martin Claire',fl:'FR',tel:'+33 7 98 76 54 32',visits:2,ca:240000,fav:'cash'},
+  {id:'c9',name:'Zhang Mei',fl:'CN',tel:'+86 139 0014 9000',visits:5,ca:980000,fav:'mvola'},
+  {id:'c10',name:'Rasoanaivo Lanto',fl:'MG',tel:'034 98 765 43',visits:11,ca:1150000,fav:'airtel'}
+];
+const BK = [
+  {id:'b1',th:'alb',s:8,d:2,cl:'c7',q:'Ivandry',km:'4,2 km',type:'Massage relaxant',st:'done',pay:'orange'},
+  {id:'b2',th:'alb',s:15,d:2,cl:'c4',q:'Isoraka',km:'2,1 km',type:'Massage thérapeutique',st:'res',pay:null},
+  {id:'b3',th:'bea',s:9,d:1,cl:'c10',q:'Isoraka',km:'2,3 km',type:'Réflexologie',st:'paid',pay:'airtel'},
+  {id:'b4',th:'bea',s:14,d:2,cl:'c2',q:'Ambatobe',km:'7,8 km',type:'Massage relaxant',st:'paid',pay:'visa'},
+  {id:'b5',th:'cel',s:10,d:3,cl:'c3',q:'Alarobia',km:'5,6 km',type:'Pierres chaudes',st:'paid',pay:'mvola'},
+  {id:'b6',th:'den',s:11.5,d:1,cl:'c1',q:'Analakely',km:'1,4 km',type:'Massage relaxant',st:'res',pay:null},
+  {id:'b7',th:'den',s:18,d:3,cl:'c1',q:'Analakely',km:'1,4 km',type:'Massage suédois',st:'res',pay:null},
+  {id:'b8',th:'eli',s:8,d:1,cl:'c8',q:'Antaninarenina',km:'1,9 km',type:'Massage relaxant',st:'done',pay:'cash'},
+  {id:'b9',th:'eli',s:12,d:2,cl:'c4',q:'Tsaralalana',km:'1,2 km',type:'Deep tissue',st:'res',pay:null},
+  {id:'b10',th:'far',s:9,d:2,cl:'c9',q:'Ivandry',km:'4,3 km',type:'Massage relaxant',st:'paid',pay:'mvola'},
+  {id:'b11',th:'far',s:14,d:1,cl:'c3',q:'Alarobia',km:'5,5 km',type:'Massage sportif',st:'paid',pay:'mvola'},
+  {id:'b12',th:'gis',s:13,d:1,cl:'c5',q:'Ambohimanarina',km:'6,9 km',type:'Massage relaxant',st:'paid',pay:'visa'},
+  {id:'b13',th:'gis',s:17,d:2,cl:'c6',q:'Behoririka',km:'2,8 km',type:'Réflexologie',st:'res',pay:null},
+  {id:'b14',th:'hen',s:10,d:1,cl:'c10',q:'Mahamasina',km:'3,4 km',type:'Massage prénatal',st:'paid',pay:'airtel'},
+  {id:'b15',th:'ire',s:9,d:2,cl:'c9',q:'Ankorondrano',km:'5,0 km',type:'Massage relaxant',st:'paid',pay:'airtel'},
+  {id:'b16',th:'ire',s:15,d:3,cl:'c7',q:'Ivandry',km:'4,2 km',type:'Pierres chaudes',st:'paid',pay:'orange'},
+  {id:'b17',th:'jea',s:8,d:1,cl:'c6',q:'Isotry',km:'2,6 km',type:'Massage relaxant',st:'done',pay:'cash'},
+  {id:'b18',th:'jea',s:16,d:1,cl:'c2',q:'Ambatobe',km:'7,8 km',type:'Massage thérapeutique',st:'res',pay:null}
+];
+const START = 8, NH = 14, RATE_H = 100000, NOW = 10.5;
+const TIERS = [
+  {label:'Palier 1',from:0,rate:10,prime:0,seuil:'0 – 2 M'},
+  {label:'Palier 2',from:2000000,rate:8.5,prime:0,seuil:'≥ 2 M'},
+  {label:'Palier 3',from:4000000,rate:7,prime:150000,seuil:'≥ 4 M'}
+];
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const ar = n => fmt(n) + '\u00a0Ar';
+const pct = r => String(r).replace('.', ',') + '\u00a0%';
+const hh = h => { const H = Math.floor(h), m = Math.round((h - H) * 60); return String(H).padStart(2, '0') + 'H' + (m ? String(m).padStart(2, '0') : ''); };
+const tierOf = ca => ca >= 4000000 ? 2 : ca >= 2000000 ? 1 : 0;
+const levelOf = ca => ca >= 3000000 ? 3 : ca >= 1500000 ? 2 : ca >= 500000 ? 1 : 0;
+const LV = [
+  {n:'Classique',c:'l0',next:500000,adv:'Carte Classique : 10 tampons = 1 massage à −50 %.'},
+  {n:'Argent',c:'l1',next:1500000,adv:'Argent : −5 % sur chaque réservation.'},
+  {n:'Or',c:'l2',next:3000000,adv:'Or : −8 % et thérapeute au choix en priorité.'},
+  {n:'VIP',c:'l3',next:null,adv:'VIP : −10 %, priorité absolue et massage anniversaire offert.'}
+];
+const DAYS = [['Mer.','16/12'],['Jeu.','17/12'],['Ven.','18/12'],['Sam.','19/12'],['Dim.','20/12'],['Lun.','21/12'],['Mar.','22/12']];
+const DAYCOUNT = [14, null, 11, 16, 15, 9, 10];
+
+class Component extends DCLogic {
+  state = {day:1, gran:'h', sort:'az', filter:'all', panel:'summary', tab:'th', selTh:null, selCl:null, tip:null, tipX:0, tipY:0, tipTop:0};
+
+  renderVals() {
+    const s = this.state;
+    const hw = s.gran === 'q' ? 264 : 132;
+    const laneW = hw * NH, sheetW = 340 + laneW;
+    const clOf = id => CL.find(c => c.id === id);
+    const thOf = id => TH.find(t => t.id === id);
+    const set = o => () => this.setState(o);
+
+    const bkAll = BK.map(b => ({...b, amt:b.d * RATE_H, c:clOf(b.cl), t:thOf(b.th)}));
+    const nRes = bkAll.filter(b => b.st === 'res').length;
+    const nPaid = bkAll.filter(b => b.st === 'paid').length;
+    const nDone = bkAll.filter(b => b.st === 'done').length;
+    const caDay = bkAll.reduce((a, b) => a + b.amt, 0);
+    const commDay = bkAll.reduce((a, b) => a + b.amt * TIERS[tierOf(b.t.ca)].rate / 100, 0);
+
+    const thSorted = TH.slice().sort((a, b) => (a.ok === b.ok ? 0 : a.ok ? -1 : 1) || (s.sort === 'age' ? a.age - b.age : a.name.localeCompare(b.name)));
+    const laneBg = 'repeating-linear-gradient(90deg,#D3DBD7 0 1px,transparent 1px ' + hw + 'px)' + (s.gran === 'q' ? ',repeating-linear-gradient(90deg,#ECF0EE 0 1px,transparent 1px ' + (hw / 4) + 'px)' : '');
+
+    const rows = thSorted.map(t => {
+      const mine = bkAll.filter(b => b.th === t.id);
+      return {
+        laneW, laneBg, name:t.name, sub:t.age + ' ans', flagBg:FLAGS[t.fl].bg, flagName:FLAGS[t.fl].n,
+        okCls:t.ok ? 'y' : 'n', okTxt:t.ok ? 'OK' : 'NON', off:!t.ok,
+        caDay:fmt(mine.reduce((a, b) => a + b.amt, 0)), nbTxt:mine.length + ' rés.',
+        openTh:set({panel:'therapist', selTh:t.id}),
+        blocks:mine.map(b => {
+          const p = b.pay ? PAY[b.pay] : null;
+          return {
+            cls:b.st + (s.filter !== 'all' && s.filter !== b.st ? ' dim' : ''),
+            left:(b.s - START) * hw + 2, w:b.d * hw - 4,
+            q:b.q, cname:b.c.name, flagBg:FLAGS[b.c.fl].bg, amt:fmt(b.amt),
+            payCls:p ? p.c : 'np', payTxt:p ? p.t : 'À payer', payName:p ? p.n : 'Paiement en attente',
+            isDone:b.st === 'done',
+            aria:b.c.name + ', ' + b.q + ', ' + hh(b.s) + ' à ' + hh(b.s + b.d) + ', ' + ar(b.amt),
+            leave:set({tip:null}),
+            open:set({panel:'client', selCl:b.cl, tip:null}),
+            enter:e => { const r = e.currentTarget.getBoundingClientRect(); this.setState({tip:b.id, tipX:r.left, tipY:r.bottom, tipTop:r.top}); }
+          };
+        })
+      };
+    });
+
+    const hours = Array.from({length:NH}, (_, i) => ({label:hh(START + i), w:hw, showQ:s.gran === 'q', cls:(START + i === 10 ? 'cur' : '')}));
+    const footCells = Array.from({length:NH}, (_, i) => {
+      const h = START + i;
+      const busyIds = bkAll.filter(b => b.s < h + 1 && b.s + b.d > h).map(b => b.th);
+      const okCount = TH.filter(t => t.ok).length;
+      const busy = new Set(busyIds).size;
+      const ca = bkAll.filter(b => b.s <= h && b.s + b.d > h).length * RATE_H;
+      return {w:hw, free:okCount - busy, busy:busy, ca:ca ? fmt(ca / 1000) + ' k' : '0'};
+    });
+
+    const days = DAYS.map((d, i) => ({
+      l1:d[0] + ' ' + d[1], l2:(i === 1 ? bkAll.length : DAYCOUNT[i]) + ' réservations',
+      cls:(i === s.day ? 'on' : (i === 3 || i === 4 ? 'we' : '')), sel:i === s.day,
+      pick:set({day:i})
+    }));
+
+    const rankTh = TH.filter(t => t.ok).sort((a, b) => b.ca - a.ca).map((t, i) => {
+      const k = tierOf(t.ca);
+      return {rk:i + 1, name:t.name, flagBg:FLAGS[t.fl].bg, flagName:FLAGS[t.fl].n, rateTxt:pct(TIERS[k].rate), tierCls:'t' + (k + 1), caTxt:ar(t.ca), pct:Math.min(t.ca / 5000000, 1) * 100, open:set({panel:'therapist', selTh:t.id})};
+    });
+    const clView = c => {
+      const lv = levelOf(c.ca), st = c.visits % 10;
+      return {name:c.name, flagBg:FLAGS[c.fl].bg, flagName:FLAGS[c.fl].n, lvCls:LV[lv].c, lvName:LV[lv].n, caTxt:ar(c.ca), visits:c.visits, stamps:st};
+    };
+    const rankCl = CL.slice().sort((a, b) => b.ca - a.ca).slice(0, 7).map((c, i) => ({...clView(c), rk:i + 1, open:set({panel:'client', selCl:c.id})}));
+
+    // client sheet
+    let cl = null;
+    if (s.selCl) {
+      const c = clOf(s.selCl), v = clView(c), lv = levelOf(c.ca), st = c.visits % 10;
+      const nx = LV[lv].next;
+      const types = ['Massage relaxant', 'Réflexologie', 'Massage thérapeutique'];
+      cl = {
+        ...v, nat:FLAGS[c.fl].lab, tel:c.tel, avg:ar(c.ca / c.visits),
+        stampList:Array.from({length:10}, (_, i) => ({cls:i < st ? 'on' : (i === 9 ? 'gift' : ''), txt:i === 9 ? '−50%' : (i < st ? '✓' : String(i + 1))})),
+        loyalMsg:st === 0 ? 'Carte complète : 1 massage à −50 % disponible.' : 'Encore ' + (10 - st) + ' massage' + (10 - st > 1 ? 's' : '') + ' pour obtenir −50 % sur le 10e.',
+        nextLevel:LV[lv].adv + (nx ? ' Il reste ' + ar(nx - c.ca) + ' pour passer au niveau ' + LV[lv + 1].n + '.' : ''),
+        lvPct:nx ? Math.max(4, Math.min(100, (c.ca - (lv ? LV[lv - 1].next : 0)) / (nx - (lv ? LV[lv - 1].next : 0)) * 100)) : 100,
+        hist:['12/12', '05/12', '28/11'].map((d, i) => ({date:d, type:types[i], amt:fmt((i === 1 ? 2 : 1) * RATE_H), payCls:PAY[c.fav].c, payTxt:PAY[c.fav].t}))
+      };
+    }
+    // therapist sheet
+    let th = null;
+    if (s.selTh) {
+      const t = thOf(s.selTh), k = tierOf(t.ca), tr = TIERS[k];
+      const nxt = TIERS[k + 1];
+      th = {
+        name:t.name, age:t.age, nat:FLAGS[t.fl].lab, flagBg:FLAGS[t.fl].bg, flagName:FLAGS[t.fl].n, stat:t.ok ? 'Disponible' : 'Ne travaille pas',
+        caTxt:ar(t.ca), n:t.n, commTxt:ar(t.ca * tr.rate / 100), rateTxt:pct(tr.rate), tierCls:'t' + (k + 1),
+        primeShow:tr.prime ? 'inline-flex' : 'none', primeTxt:ar(tr.prime),
+        pct:Math.min(t.ca / 5000000, 1) * 100,
+        nextMsg:nxt ? 'Encore ' + ar(nxt.from - t.ca) + ' pour passer à ' + pct(nxt.rate) + (nxt.prime ? ' et gagner une prime de ' + ar(nxt.prime) : '') + '. Gain estimé sur ce CA : ' + ar(t.ca * (tr.rate - nxt.rate) / 100) + '.' : 'Palier maximum atteint : commission réduite à ' + pct(tr.rate) + ' et prime de ' + ar(tr.prime) + ' acquise ce mois-ci.',
+        tiers:TIERS.map((p, i) => ({label:p.label, seuil:p.seuil, rate:pct(p.rate), prime:p.prime ? '+ ' + ar(p.prime) : 'Pas de prime', cls:i === k ? 'on' : ''}))
+      };
+    }
+
+    // tooltip
+    let tip = null;
+    if (s.tip) {
+      const b = bkAll.find(x => x.id === s.tip), c = b.c, p = b.pay ? PAY[b.pay] : null;
+      tip = {cname:c.name, flagBg:FLAGS[c.fl].bg, nat:FLAGS[c.fl].lab, q:b.q, km:b.km, time:hh(b.s) + ' – ' + hh(b.s + b.d), type:b.type, th:b.t.name,
+        calc:b.d + ' h × ' + fmt(RATE_H), amt:ar(b.amt), pay:p ? p.n + (b.st === 'res' ? '' : ' · payé') : 'En attente de paiement', cum:ar(c.ca), lv:LV[levelOf(c.ca)].n};
+    }
+    const above = s.tipY + 270 > (typeof window !== 'undefined' ? window.innerHeight : 900);
+    const tx = Math.min(s.tipX, (typeof window !== 'undefined' ? window.innerWidth : 1440) - 316);
+    const tipStyle = 'left:' + Math.max(8, tx) + 'px;top:' + (above ? s.tipTop - 6 : s.tipY + 6) + 'px;transform:' + (above ? 'translateY(-100%)' : 'none');
+
+    const fcls = k => s.filter === k ? 'on' : '';
+    const d = DAYS[s.day];
+    return {
+      hw, laneW, sheetW, laneBg, rows, hours, footCells, days, rankTh, rankCl, cl, th, tip, tipStyle,
+      hasTip:!!tip, showQ:s.gran === 'q', nowLeft:340 + (NOW - START) * hw,
+      nRes, nPaid, nDone, caDayAll:ar(caDay), commDay:ar(commDay), nBk:bkAll.length,
+      nRows:TH.length, nOk:TH.filter(t => t.ok).length,
+      dateLabel:d[0] + ' ' + d[1] + '/26',
+      gH:s.gran === 'h' ? 'on' : '', gQ:s.gran === 'q' ? 'on' : '', gHP:s.gran === 'h', gQP:s.gran === 'q',
+      sAz:s.sort === 'az' ? 'on' : '', sAge:s.sort === 'age' ? 'on' : '', sAzP:s.sort === 'az', sAgeP:s.sort === 'age',
+      fAll:fcls('all'), fRes:fcls('res'), fPaid:fcls('paid'), fDone:fcls('done'),
+      setH:set({gran:'h'}), setQ:set({gran:'q'}), setAz:set({sort:'az'}), setAge:set({sort:'age'}),
+      setFAll:set({filter:'all'}), setFRes:set({filter:'res'}), setFPaid:set({filter:'paid'}), setFDone:set({filter:'done'}),
+      prevDay:() => this.setState({day:Math.max(0, s.day - 1)}), nextDay:() => this.setState({day:Math.min(6, s.day + 1)}), goToday:set({day:1}),
+      isSummary:s.panel === 'summary', isClient:s.panel === 'client' && !!cl, isTher:s.panel === 'therapist' && !!th,
+      tabIsTh:s.tab === 'th', tabIsCl:s.tab === 'cl', tTh:s.tab === 'th' ? 'on' : '', tCl:s.tab === 'cl' ? 'on' : '', tThP:s.tab === 'th', tClP:s.tab === 'cl',
+      tabTh:set({tab:'th'}), tabCl:set({tab:'cl'}), backSummary:set({panel:'summary', tip:null}),
+      leave:set({tip:null}),
+      dragStart:e => {
+        if (e.button !== 0 || (e.target.closest && e.target.closest('[data-booking]'))) return;
+        const el = e.currentTarget; this._d = {x:e.clientX, y:e.clientY, l:el.scrollLeft, t:el.scrollTop, el}; el.style.cursor = 'grabbing';
+      },
+      dragMove:e => { const d = this._d; if (!d) return; d.el.scrollLeft = d.l - (e.clientX - d.x); d.el.scrollTop = d.t - (e.clientY - d.y); },
+      dragEnd:() => { if (this._d) { this._d.el.style.cursor = ''; this._d = null; } }
+    };
+  }
+}
+</script>
+</body>
+</html>
